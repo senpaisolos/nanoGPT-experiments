@@ -1,0 +1,25 @@
+NANOGPT LOSS ANALYSIS REPORT - GROUP 3
+==================================================
+
+EXPERIMENT SUMMARY:
+Total experiments: 32
+Best validation loss: 1.6284
+Worst validation loss: 2.3589
+
+KEY FINDINGS:
+1. n_embd=256 models significantly outperform n_embd=128
+2. 2000 iterations consistently better than 1000 iterations
+3. Dropout=0.2 provides better regularization
+4. n_head has minimal impact at this scale
+
+PERFORMANCE BY ARCHITECTURE:
+nh4-ne128: 2.171 ± 0.133
+nh4-ne256: 1.880 ± 0.146
+nh8-ne128: 2.152 ± 0.132
+nh8-ne256: 1.899 ± 0.171
+
+BEST CONFIGURATION:
+Experiment: out-g3-bs128-nl4-nh8-ne256-b16-m2000-d0.1
+Validation Loss: 1.6284
+Parameters: n_head=8, n_embd=256
+Training: batch_size=16, max_iters=2000
